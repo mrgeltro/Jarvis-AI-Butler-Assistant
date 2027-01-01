@@ -14,6 +14,11 @@ A voice assistant for Windows with the personality of a dry British butler. Talk
 - Has a phone page, a lock screen and a just-for-fun "money LARP" mode
 - Animated interface with a 3D knowledge galaxy
 
+
+<img width="1914" height="874" alt="Screenshot 2027-01-01 132320" src="https://github.com/user-attachments/assets/552ed716-9b3a-4236-a2a5-9cfac277af8a" />
+<img width="1910" height="889" alt="Screenshot 2027-01-01 132240" src="https://github.com/user-attachments/assets/409a456a-96ab-4596-904e-a2f993df6ce2" />
+<img width="1919" height="891" alt="Screenshot 2027-01-01 132415" src="https://github.com/user-attachments/assets/55b7ea74-a3e1-4079-a5f1-7ddd4287680b" />
+
 ## What you need
 - Windows and Python
 - A Gemini API key, or Ollama for a local model
