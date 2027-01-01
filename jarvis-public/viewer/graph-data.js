@@ -1,0 +1,1 @@
+const GRAPH = {"nodes": [], "links": []};

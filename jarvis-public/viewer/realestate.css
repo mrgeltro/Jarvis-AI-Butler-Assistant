@@ -1,0 +1,461 @@
+/* Real Estate Skill Card Styles */
+:root {
+  --void: #0a0a0f;
+  --glass: rgba(20, 20, 30, 0.8);
+  --ink: #e8e8ec;
+  --pulse: #ff6b35;
+  --muted: #6b6b80;
+  --success: #4ade80;
+  --warning: #fbbf24;
+  --error: #f87171;
+}
+
+/* Skill Card Base */
+.sk-card {
+  position: fixed;
+  bottom: 24px;
+  right: 24px;
+  z-index: 1000;
+  width: 360px;
+  background: var(--glass);
+  border: 1px solid var(--ink);
+  border-radius: 16px;
+  backdrop-filter: blur(12px);
+  box-shadow: 0 8px 32px rgba(0, 0, 0, 0.4);
+  overflow: hidden;
+  transition: transform 0.3s ease, opacity 0.3s ease;
+  opacity: 0;
+  animation: cardIn 0.3s ease forwards;
+}
+
+@keyframes cardIn {
+  from {
+    opacity: 0;
+    transform: translateY(20px);
+  }
+  to {
+    opacity: 1;
+    transform: translateY(0);
+  }
+}
+
+/* Minimized state */
+.sk-card.minimized {
+  width: 60px;
+  height: 60px;
+  border-radius: 12px;
+  overflow: hidden;
+}
+
+.sk-card.minimized .sk-head {
+  height: 60px;
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  padding: 0;
+}
+
+.sk-card.minimized .sk-body {
+  display: none;
+}
+
+.sk-card.minimized .sk-tools {
+  justify-content: center;
+}
+
+/* Header */
+.sk-head {
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  padding: 16px 20px;
+  border-bottom: 1px solid var(--ink);
+  background: var(--void);
+  color: var(--ink);
+}
+
+.sk-head[data-drag] {
+  cursor: url(/cursors/arrow.svg) 5 3, default;
+}
+
+.sk-head[data-drag]:active {
+  cursor: url(/cursors/arrow.svg) 5 3, default;
+}
+
+.sk-title {
+  font-size: 14px;
+  font-weight: 600;
+  white-space: nowrap;
+  overflow: hidden;
+  text-overflow: ellipsis;
+}
+
+.sk-tools {
+  display: flex;
+  gap: 8px;
+}
+
+.sk-tool-btn {
+  width: 32px;
+  height: 32px;
+  border: none;
+  background: transparent;
+  color: var(--muted);
+  border-radius: 8px;
+  font-size: 16px;
+  cursor: url(/cursors/hand.svg) 12 3, pointer;
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  transition: background 0.2s, color 0.2s;
+}
+
+.sk-tool-btn:hover {
+  background: var(--void);
+  color: var(--ink);
+}
+
+.sk-tool-btn[data-action="close"]:hover {
+  color: var(--error);
+}
+
+.sk-tool-btn[data-action="minimize"]:hover {
+  color: var(--warning);
+}
+
+.sk-tool-btn[data-action="reset"]:hover {
+  color: var(--ink);
+}
+
+/* Body */
+.sk-body {
+  padding: 20px;
+}
+
+/* Progress Bar */
+.sk-progress-bar {
+  display: flex;
+  align-items: center;
+  margin-bottom: 16px;
+  gap: 8px;
+}
+
+.sk-progress-label {
+  font-size: 11px;
+  text-transform: uppercase;
+  letter-spacing: 0.5px;
+  color: var(--muted);
+}
+
+.sk-progress-fill {
+  flex: 1;
+  height: 6px;
+  background: var(--void);
+  border-radius: 3px;
+  overflow: hidden;
+}
+
+.sk-progress-fill::after {
+  content: "";
+  position: absolute;
+  inset: 0;
+  background: linear-gradient(90deg, transparent, rgba(255,255,255,0.3), transparent);
+  animation: shimmer 2s infinite;
+}
+
+@keyframes shimmer {
+  0% { transform: translateX(-100%); }
+  100% { transform: translateX(100%); }
+}
+
+.sk-progress-text {
+  font-size: 12px;
+  color: var(--muted);
+  min-width: 50px;
+  text-align: right;
+}
+
+/* Question */
+.sk-question-label {
+  font-size: 12px;
+  text-transform: uppercase;
+  letter-spacing: 1px;
+  color: var(--muted);
+  margin-bottom: 8px;
+}
+
+.sk-question-text {
+  font-size: 16px;
+  font-weight: 500;
+  margin-bottom: 16px;
+  color: var(--ink);
+}
+
+.sk-question-text em {
+  color: var(--pulse);
+  font-style: italic;
+}
+
+/* Input */
+.sk-input {
+  width: 100%;
+  padding: 10px 12px;
+  background: var(--void);
+  border: 1px solid var(--ink);
+  border-radius: 8px;
+  color: var(--ink);
+  font-size: 14px;
+  margin-bottom: 12px;
+  box-sizing: border-box;
+  transition: border-color 0.2s, box-shadow 0.2s;
+}
+
+.sk-input:focus {
+  outline: none;
+  border-color: var(--pulse);
+  box-shadow: 0 0 0 3px rgba(255, 107, 53, 0.1);
+}
+
+/* Select */
+.sk-select {
+  appearance: none;
+  background-image: url("data:image/svg+xml;charset=UTF-8,%3Csvg xmlns='http://www.w3.org/2000/svg' width='16' height='16' fill='%236b6b80' viewBox='0 0 16 16'%3E%3Cpath d='M2 5a1 1 0 0 1 1 1h6a1 1 0 0 1 0 2h-6a1 1 0 0 1-1-1zm0-3a1 1 0 0 1 1 1h6a1 1 0 0 1 0 2h-6a1 1 0 0 1-1-1zm0-3a1 1 0 0 1 1 1h6a1 1 0 0 1 0 2h-6a1 1 0 0 1-1-1zm0-3a1 1 0 0 1 1 1h6a1 1 0 0 1 0 2h-6a1 1 0 0 1-1-1z'/%3E%3C/svg%3E");
+  background-repeat: no-repeat;
+  background-position: right 8px center;
+  padding-right: 28px;
+}
+
+.sk-checkbox {
+  display: flex;
+  align-items: center;
+  gap: 8px;
+  margin: 4px 0;
+}
+
+.sk-checkbox-input {
+  width: 18px;
+  height: 18px;
+  accent-color: var(--pulse);
+}
+
+/* Navigation Buttons */
+.sk-nav-buttons {
+  display: flex;
+  justify-content: flex-end;
+  gap: 8px;
+  margin-top: 16px;
+}
+
+.sk-nav-btn {
+  padding: 8px 16px;
+  background: var(--void);
+  border: 1px solid var(--ink);
+  border-radius: 8px;
+  color: var(--ink);
+  font-size: 13px;
+  font-weight: 500;
+  cursor: url(/cursors/hand.svg) 12 3, pointer;
+  transition: background 0.2s, color 0.2s;
+  white-space: nowrap;
+}
+
+.sk-nav-btn:hover:not(:disabled) {
+  background: var(--ink);
+  color: var(--void);
+}
+
+.sk-nav-btn:disabled {
+  opacity: 0.4;
+  cursor: not-allowed;
+}
+
+.sk-nav-btn.sk-primary {
+  background: var(--pulse);
+  color: white;
+  border-color: var(--pulse);
+}
+
+.sk-nav-btn.sk-primary:hover {
+  background: #d94a2e;
+}
+
+.sk-nav-btn.sk-secondary {
+  background: transparent;
+  color: var(--muted);
+  border: 1px solid var(--muted);
+}
+
+.sk-nav-btn.sk-secondary:hover {
+  background: var(--void);
+  color: var(--ink);
+}
+
+/* Report Styles */
+.sk-report-header {
+  text-align: center;
+  padding: 16px 20px;
+  border-bottom: 1px solid var(--ink);
+}
+
+.sk-report-title {
+  font-size: 20px;
+  font-weight: 600;
+  color: var(--ink);
+  margin-bottom: 4px;
+}
+
+.sk-report-subtitle {
+  font-size: 13px;
+  color: var(--muted);
+  margin-top: 4px;
+}
+
+.sk-score-summary {
+  text-align: center;
+  padding: 20px;
+}
+
+.sk-score-value {
+  font-size: 36px;
+  font-weight: 700;
+  color: var(--pulse);
+  margin-bottom: 4px;
+}
+
+.sk-score-label {
+  font-size: 14px;
+  color: var(--muted);
+}
+
+.sk-report-details {
+  padding: 20px;
+}
+
+.sk-report-detail-card {
+  background: var(void);
+  border: 1px solid var(--ink);
+  border-radius: 12px;
+  padding: 16px;
+  margin-bottom: 12px;
+  transition: border-color 0.2s;
+}
+
+.sk-report-detail-card:hover {
+  border-color: var(--pulse);
+}
+
+.sk-detail-title {
+  font-size: 14px;
+  font-weight: 600;
+  color: var(--ink);
+  margin-bottom: 8px;
+}
+
+.sk-detail-text {
+  font-size: 13px;
+  color: var(--muted);
+  margin: 4px 0;
+}
+
+.sk-report-controls {
+  display: flex;
+  justify-content: flex-end;
+  gap: 8px;
+  margin-top: 16px;
+  padding-top: 16px;
+  border-top: 1px solid var(--ink);
+}
+
+.sk-curriculum-header {
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  padding: 16px 20px;
+  border-bottom: 1px solid var(--ink);
+}
+
+.sk-curriculum-title {
+  font-size: 16px;
+  font-weight: 600;
+  color: var(--ink);
+}
+
+.sk-close-curriculum {
+  background: transparent;
+  border: none;
+  color: var(--muted);
+  font-size: 20px;
+  cursor: url(/cursors/hand.svg) 12 3, pointer;
+  padding: 4px;
+}
+
+.sk-close-curriculum:hover {
+  color: var(--ink);
+}
+
+.sk-curriculum-content {
+  padding: 20px;
+}
+
+.sk-curriculum-formula {
+  background: var(--void);
+  border: 1px solid var(--ink);
+  border-radius: 8px;
+  padding: 12px 16px;
+  margin: 16px 0;
+  font-family: monospace;
+  font-size: 13px;
+}
+
+.sk-curriculum-steps .sk-curriculum-step {
+  font-size: 13px;
+  color: var(--muted);
+  margin: 4px 0;
+  display: flex;
+  align-items: center;
+  gap: 4px;
+}
+
+.sk-curriculum-steps .sk-step-number {
+  color: var(--pulse);
+  font-weight: 600;
+  min-width: 16px;
+}
+
+.sk-curriculum-topics .sk-curriculum-topic {
+  font-size: 13px;
+  color: var(--muted);
+  margin: 4px 0;
+  padding: 4px 8px;
+  background: var(--void);
+  border-radius: 4px;
+  border: 1px solid var(--ink);
+}
+
+.sk-curriculum-controls {
+  display: flex;
+  justify-content: flex-end;
+  gap: 8px;
+  margin-top: 16px;
+  padding-top: 16px;
+  border-top: 1px solid var(--ink);
+}
+
+/* Responsive */
+@media (max-width: 400px) {
+  .sk-card {
+    width: calc(100% - 48px);
+    bottom: 16px;
+    right: 24px;
+    left: 24px;
+  }
+}
+
+/* Initial show animation */
+.sk-card {
+  animation: cardIn 0.3s ease forwards;
+}
+
+.sk-card.minimized {
+  animation: none;
+}

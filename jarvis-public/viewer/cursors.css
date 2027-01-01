@@ -1,0 +1,5 @@
+*, *::before, *::after { cursor: url(/cursors/arrow.svg) 3 2, default !important; }
+a[href], a[href] *, button, button *, select, summary, label[for], [role=button], [role=button] *,
+input[type=button], input[type=submit], input[type=checkbox], input[type=radio], input[type=range],
+[style*="cursor: pointer"], [style*="hand.svg"] { cursor: url(/cursors/hand.svg) 7 2, pointer !important; }
+textarea, input:not([type]), input[type=text], input[type=search], input[type=password] { cursor: text !important; }
